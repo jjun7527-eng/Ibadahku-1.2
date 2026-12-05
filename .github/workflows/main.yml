@@ -17,7 +17,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Extract Project ZIP
+        run: |
+          unzip -o Ibadahku_v1.2.0.zip -d .
+
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -28,7 +32,7 @@ jobs:
         with:
           packages: 'platform-tools'
 
-      - name: Install SDK 35
+      - name: Install Android SDK
         run: |
           sdkmanager --install \
             "platforms;android-35" \
